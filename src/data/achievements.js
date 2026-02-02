@@ -101,7 +101,8 @@ export const achievements = [
     icon: '⚡',
     trigger: (answers, meta) => {
       // Check if form was completed in under 3 minutes
-      return meta?.completionTime && meta.completionTime < 180000;
+      // Only trigger when form is submitted
+      return meta?.isSubmitted && meta?.completionTime && meta.completionTime < 180000;
     },
   },
 ];

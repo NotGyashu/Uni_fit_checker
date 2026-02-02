@@ -4,7 +4,7 @@ import { achievements } from '../data/achievements';
 
 export function useAchievements() {
   const { state, dispatch, ActionTypes } = useFormContext();
-  const { answers, unlockedAchievements, startTime } = state;
+  const { answers, unlockedAchievements, startTime, isSubmitted } = state;
   
   // Check for new achievements
   const checkAchievements = useMemo(() => {
@@ -15,6 +15,7 @@ export function useAchievements() {
         const meta = {
           startTime,
           completionTime: startTime ? Date.now() - new Date(startTime).getTime() : null,
+          isSubmitted,
         };
         
         if (achievement.trigger(answers, meta)) {
@@ -24,7 +25,7 @@ export function useAchievements() {
     });
     
     return newlyUnlocked;
-  }, [answers, unlockedAchievements, startTime]);
+  }, [answers, unlockedAchievements, startTime, isSubmitted]);
   
   // Get all unlocked achievements with details
   const unlockedAchievementDetails = useMemo(() => {

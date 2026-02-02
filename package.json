@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://gyashu.github.io/Uni_fit_checker",
+  "homepage": "https://notgyashu.github.io/Uni_fit_checker/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
